@@ -1,6 +1,6 @@
 # Release checklist
 
-This development candidate is not an official published GNBG release. The v1.0 release targets Python independently of MATLAB. The canonical API repository is https://github.com/dsmlossf/gnbg-benchmark; the existing website is https://dsmlossf.github.io/.
+The public rc5 release passed the 16-job GitHub Actions validation and was published to PyPI. The rc6 optimizer extension candidate requires its own validation and publication. The v1.0 release targets Python independently of MATLAB. The canonical API repository is https://github.com/dsmlossf/gnbg-benchmark; the existing website is https://dsmlossf.github.io/.
 
 - [x] Recover source archives; load all four editions.
 - [x] Freeze historical parameters and verify IV pair files.
@@ -13,10 +13,14 @@ This development candidate is not an official published GNBG release. The v1.0 r
 - [x] Include permanent license, notice, contributor and licensing policy files in the wheel and source release, plus machine-readable edition records.
 - [x] Record the project maintainer’s 26 December 2026 confirmation of authority for GPLv3 release of GNBG-III/IV source and instance data, including collaborator/institutional contributions within the confirmed authority. Select GPL-3.0-only for the combined distribution; preserve prior GNBG/GNBG-II GPL notices.
 - [x] Declare the combined distribution license in README and package metadata.
-- [ ] Publish matching source and wheel together in the public release, preserving all upstream notices.
+- [x] Publish matching source and wheel for rc5, preserving all upstream notices.
+- [ ] Publish rc6 after its own complete CI run.
 - [x] Configure GitHub Actions to build a source distribution and wheel, install the actual wheel, and test across Windows/macOS/Linux and supported Python versions; test minimum NumPy on Linux.
-- [ ] Observe passing GitHub Actions runs on the committed code (local tests do not certify other OSes).
-- [ ] Confirm PyPI distribution name availability, maintainers, citation metadata and versioning before publishing.
+- [x] Observe passing GitHub Actions runs for rc5.
+- [ ] Observe passing full CI for rc6, including new optimizer tests (local tests do not certify other OSes).
+- [x] Establish PyPI project and Trusted Publishing of tagged releases.
+- [x] Add independent optimizer registry, eight documented baselines and external plugin contract.
+- [ ] Complete official citation metadata before stable v1.0.
 - [ ] Optionally add standardized aggregate tables, plots and independently versioned external pack discovery.
 - [ ] Tag Python v1.0 only when its release gates are complete.
 
@@ -26,4 +30,4 @@ This development candidate is not an official published GNBG release. The v1.0 r
 - [ ] Verify batch conversion, input-output semantics and interoperability overhead.
 - [ ] Document validated MATLAB/Python compatibility; remove experimental label only after validation.
 
-The official competition site remains separate and untouched. No PyPI publication or GitHub commit is implied by preparing the source tree. The bundled GPL text preserves upstream licensing; absence of license in an archive is not permission to redistribute. See NOTICE.md.
+The official competition site remains separate and untouched. Preparing the rc6 source tree does not itself publish rc6 or update GitHub. The bundled GPL text preserves upstream licensing; absence of license in an archive is not permission to redistribute. See NOTICE.md.

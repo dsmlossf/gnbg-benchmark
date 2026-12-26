@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.0rc6 — optimizer extension candidate
+
+- Add eight NumPy-only GNBG reference optimizer variants: random, DE, PSO,
+  real-coded GA, positive-weight CMA-ES, JADE-style, SHADE-style and L-SHADE-style.
+- Add optimizer discovery, aliases, process-local registration, selection by
+  module:callable or installed entry point, and explicit local checkout paths.
+- Record best-effort optimizer provenance in experiment settings.
+- Add independent plugin template and tests for deterministic budget compliance,
+  bounds, all four editions, discovery and external adapter execution.
+- Keep all frozen data, objective engines, protocol policies, and explicit
+  algorithm-label seed behavior unchanged. Update README for public PyPI
+  availability (rc5); defer any rc6 publication until fresh CI.
+
+
 ## 0.1.0rc5
 - Configure canonical source repository and official website in metadata.
 - Python-first release checklist; MATLAB adapter explicitly experimental and deferred.

@@ -22,3 +22,16 @@ Additional checks include all known optima except noisy F23; invalid rows and bu
 The default configurable generator was additionally compared to the supplied Python port: 30 objective values agreed with maximum scaled relative discrepancy 3.08e-16. All center placement, conditioning and modality choices were smoke-tested. A built wheel was installed into a separate directory and the 10-test suite, CLI checksum verification, CLI smoke run and packaged MATLAB adapter presence checks all passed.
 
 The data regression is not a new performance study and does not compare optimizers. Cross-OS CI remains outstanding for the Python release; actual MATLAB execution is deferred and is not a Python v1.0 release gate. The project maintainer has confirmed GPLv3 release authority for GNBG-III and GNBG-IV; the combined distribution declares GPL-3.0-only while preserving upstream grants.
+
+## Optimizer extension candidate (rc6)
+
+The eight built-in optimizers are independent reference variants. The
+optimizer-specific tests exercise each on a bounded synthetic sphere using
+small/partial/full-generation budgets, repeat seeded runs in the same numerical
+environment, run each optimizer on an instance of each edition, and test local
+module loading, entry-point discovery without import, explicit process-local
+registration and provenance. These complement, not replace, the 1,440 archived
+objective regression comparisons. They are not publication-quality optimizer
+performance validation or evidence of equivalence to author implementations.
+Full cross-platform CI, noisy/dynamic long-horizon behavior and full official
+competition budgets are not certified by these local smoke tests.

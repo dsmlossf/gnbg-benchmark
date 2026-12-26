@@ -1,6 +1,6 @@
 include LICENSE NOTICE.md CONTRIBUTING.md CHANGELOG.md README.md pyproject.toml
 recursive-include docs *.md
-recursive-include examples *.py
+recursive-include examples *.py *.toml
 recursive-include tests *.py *.json
 recursive-include tools *.py
 recursive-include src/gnbg/data *.json *.npz

@@ -1,12 +1,23 @@
 # GNBG Python API
 
-**Development release candidate 0.1.0rc5** — unified, offline scientific benchmarking toolkit with Python as the sole objective-function implementation and an optional, experimental MATLAB adapter. The v1.0 release targets Python; MATLAB runtime validation is deferred to a later release.
+**Development release candidate 0.1.0rc6** — unified, offline scientific benchmarking toolkit with Python as the sole objective-function implementation and an optional, experimental MATLAB adapter. The v1.0 release targets Python; MATLAB runtime validation is deferred to a later release.
 
 GNBG, GNBG-II, GNBG-III and GNBG-IV are available through one interface. Future editions can be registered without changing existing implementations or frozen instances.
 
 **Official website:** [dsmlossf.github.io](https://dsmlossf.github.io/) · **Source repository:** [dsmlossf/gnbg-benchmark](https://github.com/dsmlossf/gnbg-benchmark)
 
-## Install from source
+## Install from PyPI or source
+
+The package is published on [PyPI](https://pypi.org/project/gnbg-benchmark/).
+For the latest published candidate, use:
+
+```bash
+python -m pip install --pre gnbg-benchmark
+python -m gnbg.cli verify
+```
+
+Use a specific published version for reproducible experiments. The steps below
+install from the current source checkout.
 
 Python 3.10 or later, NumPy 1.24 or later. MATLAB, SciPy, internet access and MATLAB Engine are **not required to evaluate benchmarks**. SciPy is only used by the maintainer conversion/verification tools.
 
@@ -19,7 +30,7 @@ gnbg list
 gnbg verify
 ```
 
-For development, use `python -m pip install -e .`. To install a development checkout directly from the GitHub repository after it is populated, use `python -m pip install git+https://github.com/dsmlossf/gnbg-benchmark.git`. Do not rely on an untagged commit for a published experiment. The tentative distribution name is `gnbg-benchmark`; the import is `gnbg`. This candidate has **not** been published to PyPI.
+For development, use `python -m pip install -e .`. A GitHub checkout can be installed with `python -m pip install git+https://github.com/dsmlossf/gnbg-benchmark.git`; pin a tag or full commit for published experiments. The distribution name is `gnbg-benchmark`; the import is `gnbg`.
 
 ## Quick start
 
@@ -49,6 +60,23 @@ Use `gnbg.load("GNBG-II", function=2)` or `gnbg.load("GNBG-III", 24)` for fixed-
 The first three editions use [-100,100] per coordinate in these archived fixtures. GNBG-IV uses [-5,5]. Always query `p.bounds` rather than hard-coding bounds. GNBG-IV F01–F12 are base problems and F13–F24 are their geometry-transformed partners.
 
 **144 supported configurations, 108 immutable data files.** The historical .mat data have been converted once to lossless float64-compatible NPZ parameters (no historical run histories). The 36 GNBG-IV pair files are byte-for-byte copies of the competition package. Every file is hash-checked at load. Benchmark data are included in the installed package; no runtime downloads.
+
+## Select or add optimization algorithms
+
+Eight NumPy-only baselines are available: `random`, `de`, `pso`, `ga`,
+`cmaes`, `jade`, `shade` and `lshade`. These are maintained, documented
+GNBG reference variants, not exact reproductions of authors' source code.
+
+```bash
+gnbg algorithms
+gnbg run GNBG-IV --algorithm de --dimensions 10 --functions 1 13 --runs 1 --budget 300 --out demo_de
+```
+
+Use `module:callable`, optionally with `--algorithm-path` for a reviewed
+local checkout, or `plugin:ID` for an installed package exposing the
+`gnbg.optimizers` entry-point group. Third-party code is never fetched
+automatically. See [optimizer defaults and plugin guide](docs/optimizers.md)
+for the algorithm contract, settings, template, attribution and limitations.
 
 ## Original configurable generator
 
@@ -137,4 +165,4 @@ The shared [CONTRIBUTING.md](CONTRIBUTING.md) applies to new editions; retain pr
 python -m unittest discover -s tests -v
 ```
 
-See [validation and provenance](docs/validation.md) and [release checklist](docs/release.md). The numerical tests use archived source references; they validate this candidate, not the authenticity of files beyond the supplied archives. The common licensing authorization is recorded. Cross-platform CI, citation metadata and package publication checks remain before the official Python v1.0 release. Actual MATLAB runtime tests are explicitly deferred to a later adapter release.
+See [validation and provenance](docs/validation.md) and [release checklist](docs/release.md). The numerical tests use archived source references; they validate this candidate, not the authenticity of files beyond the supplied archives. The common licensing authorization is recorded. The rc5 release passed cross-platform CI and was published to PyPI. The new optimizer layer requires fresh cross-platform CI, publication checks and citation metadata before the official Python v1.0 release. Actual MATLAB runtime tests are explicitly deferred to a later adapter release.

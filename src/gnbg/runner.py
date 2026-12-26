@@ -16,12 +16,8 @@ def run_seed(version,algorithm,dimension,function,repeat):
     payload=json.dumps(payload,sort_keys=True,separators=(',',':'),allow_nan=False)
     return 1+int.from_bytes(hashlib.sha256(payload.encode()).digest()[:8],'little')%(2**31-2)
 
-def random_search(objective,dimension,bounds,budget,seed):
-    """Smoke/demo algorithm; not a competitive optimizer."""
-    rng=np.random.default_rng(seed)
-    while objective.remaining:
-        n=min(256,objective.remaining)
-        objective(rng.uniform(bounds[:,0],bounds[:,1],size=(n,dimension)))
+from .algorithms import random_search
+from .optimizer_registry import resolve_algorithm
 
 class _Objective:
     """Public optimizer-facing interface; no access to benchmark metadata by design."""
@@ -37,7 +33,11 @@ def run_experiment(algorithm,*,version,dimensions=None,functions=None,runs=None,
     import gnbg
     from .problem import positive_int
     version=normalize_version(version)
-    algorithm_name=algorithm_name or getattr(algorithm,'__name__','optimizer')
+    legacy_callable = callable(algorithm)
+    optimizer = resolve_algorithm(algorithm)
+    algorithm = optimizer.function
+    # Preserve legacy callable names (and therefore run seeds).
+    algorithm_name=algorithm_name or (getattr(algorithm,'__name__','optimizer') if legacy_callable else optimizer.name)
     if not isinstance(algorithm_name,str) or not algorithm_name:raise ValueError('algorithm_name required')
     if runs is None:
         if version!='GNBG-IV':raise ValueError('specify runs for historical editions; no new official count imposed')
@@ -53,7 +53,8 @@ def run_experiment(algorithm,*,version,dimensions=None,functions=None,runs=None,
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     if traces:(out/'traces').mkdir()
     settings=dict(api_version=gnbg.__version__,numpy_version=np.__version__,version=version,algorithm=algorithm_name,
-                  dimensions=dimensions,functions=functions,runs=runs,budget_override=budget,dynamic_mode=dynamic_mode)
+                  dimensions=dimensions,functions=functions,runs=runs,budget_override=budget,dynamic_mode=dynamic_mode,
+                  optimizer=optimizer.provenance())
     (out/'settings.json').write_text(json.dumps(settings,indent=2)+'\n')
     columns=['algorithm','repeat','seed','version','function_id','dimension','instance_id','budget','evaluations','invalid',
              'complete','best_value','best_error','success','acceptance_fe','score','pair','mode','dynamic_mode','standard_budget',

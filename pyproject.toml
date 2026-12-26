@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gnbg-benchmark"
-version = "0.1.0rc5"
+version = "0.1.0rc6"
 description = "Unified GNBG numerical optimization benchmark API"
 readme = "README.md"
 requires-python = ">=3.10"
