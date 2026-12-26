@@ -1,0 +1,673 @@
+{
+  "suite": "GNBG-IV-Paired12-SmoothCore-v1",
+  "profiles": {
+    "N": {
+      "mu": [
+        0.0,
+        0.0
+      ],
+      "omega": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "S1": {
+      "mu": [
+        0.01,
+        0.01
+      ],
+      "omega": [
+        3.0,
+        7.0,
+        3.0,
+        7.0
+      ]
+    },
+    "S2": {
+      "mu": [
+        0.025,
+        0.025
+      ],
+      "omega": [
+        4.0,
+        8.0,
+        4.0,
+        8.0
+      ]
+    },
+    "A1": {
+      "mu": [
+        0.03,
+        0.005
+      ],
+      "omega": [
+        4.0,
+        8.0,
+        4.0,
+        8.0
+      ]
+    },
+    "A2": {
+      "mu": [
+        0.015,
+        0.025
+      ],
+      "omega": [
+        6.0,
+        12.0,
+        3.0,
+        9.0
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "warped_id": "F13",
+      "group": "single-component",
+      "components": 1,
+      "kappa": [
+        100.0
+      ],
+      "lambda_": [
+        1
+      ],
+      "rotation": [
+        "I"
+      ],
+      "transform": [
+        "N"
+      ],
+      "scales": [
+        1
+      ],
+      "offsets": [
+        0
+      ],
+      "layout": "spread",
+      "seed": 741001,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F02",
+      "warped_id": "F14",
+      "group": "single-component",
+      "components": 1,
+      "kappa": [
+        10000.0
+      ],
+      "lambda_": [
+        0.75
+      ],
+      "rotation": [
+        "B"
+      ],
+      "transform": [
+        "S1"
+      ],
+      "scales": [
+        1
+      ],
+      "offsets": [
+        0
+      ],
+      "layout": "spread",
+      "seed": 741002,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F03",
+      "warped_id": "F15",
+      "group": "single-component",
+      "components": 1,
+      "kappa": [
+        1000000.0
+      ],
+      "lambda_": [
+        1.5
+      ],
+      "rotation": [
+        "Q"
+      ],
+      "transform": [
+        "A1"
+      ],
+      "scales": [
+        1
+      ],
+      "offsets": [
+        0
+      ],
+      "layout": "spread",
+      "seed": 741003,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F04",
+      "warped_id": "F16",
+      "group": "component-competition",
+      "components": 3,
+      "kappa": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "lambda_": [
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        "Q",
+        "Q",
+        "Q"
+      ],
+      "transform": [
+        "N",
+        "N",
+        "N"
+      ],
+      "scales": [
+        1,
+        1,
+        1
+      ],
+      "offsets": [
+        0,
+        0.5,
+        1
+      ],
+      "layout": "spread",
+      "seed": 741004,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F05",
+      "warped_id": "F17",
+      "group": "component-competition",
+      "components": 5,
+      "kappa": [
+        100.0,
+        10000.0,
+        100.0,
+        10000.0,
+        100.0
+      ],
+      "lambda_": [
+        0.5,
+        1.5,
+        0.5,
+        1.5,
+        0.5
+      ],
+      "rotation": [
+        "C",
+        "B",
+        "C",
+        "B",
+        "C"
+      ],
+      "transform": [
+        "S1",
+        "S2",
+        "S1",
+        "S2",
+        "S1"
+      ],
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "offsets": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "layout": "spread",
+      "seed": 741005,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F06",
+      "warped_id": "F18",
+      "group": "component-competition",
+      "components": 10,
+      "kappa": [
+        100.0,
+        10000.0,
+        1000000.0,
+        100.0,
+        10000.0,
+        1000000.0,
+        100.0,
+        10000.0,
+        1000000.0,
+        100.0
+      ],
+      "lambda_": [
+        0.35,
+        1,
+        2,
+        0.35,
+        1,
+        2,
+        0.35,
+        1,
+        2,
+        0.35
+      ],
+      "rotation": [
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q"
+      ],
+      "transform": [
+        "S2",
+        "A2",
+        "S2",
+        "A2",
+        "S2",
+        "A2",
+        "S2",
+        "A2",
+        "S2",
+        "A2"
+      ],
+      "scales": [
+        1,
+        0.5,
+        2,
+        1,
+        0.5,
+        2,
+        1,
+        0.5,
+        2,
+        1
+      ],
+      "offsets": [
+        0,
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6000000000000001,
+        0.7000000000000001,
+        0.8,
+        0.9
+      ],
+      "layout": "spread",
+      "seed": 741006,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F07",
+      "warped_id": "F19",
+      "group": "asymmetric-growth",
+      "components": 1,
+      "kappa": [
+        1000.0
+      ],
+      "lambda_": [
+        0.35
+      ],
+      "rotation": [
+        "C"
+      ],
+      "transform": [
+        "A2"
+      ],
+      "scales": [
+        1
+      ],
+      "offsets": [
+        0
+      ],
+      "layout": "spread",
+      "seed": 741007,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F08",
+      "warped_id": "F20",
+      "group": "asymmetric-growth",
+      "components": 3,
+      "kappa": [
+        100.0,
+        10000.0,
+        1000000.0
+      ],
+      "lambda_": [
+        0.35,
+        1,
+        2
+      ],
+      "rotation": [
+        "I",
+        "B",
+        "Q"
+      ],
+      "transform": [
+        "N",
+        "S1",
+        "A1"
+      ],
+      "scales": [
+        1,
+        1,
+        1
+      ],
+      "offsets": [
+        0,
+        0.5,
+        1
+      ],
+      "layout": "spread",
+      "seed": 741008,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F09",
+      "warped_id": "F21",
+      "group": "asymmetric-growth",
+      "components": 5,
+      "kappa": [
+        10000.0,
+        1000.0,
+        100.0,
+        1000.0,
+        100.0
+      ],
+      "lambda_": [
+        0.5,
+        0.75,
+        1,
+        1.5,
+        2
+      ],
+      "rotation": [
+        "Q",
+        "B",
+        "C",
+        "I",
+        "Q"
+      ],
+      "transform": [
+        "A2",
+        "S1",
+        "S2",
+        "A1",
+        "N"
+      ],
+      "scales": [
+        2,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        0.001,
+        0.002,
+        0.003,
+        0.004
+      ],
+      "layout": "cluster",
+      "seed": 741009,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F10",
+      "warped_id": "F22",
+      "group": "near-optimal-decoys",
+      "components": 5,
+      "kappa": [
+        10000.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "lambda_": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rotation": [
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q"
+      ],
+      "transform": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "N"
+      ],
+      "scales": [
+        4,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "offsets": [
+        0,
+        0.001,
+        0.002,
+        0.003,
+        0.004
+      ],
+      "layout": "separated",
+      "seed": 741010,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F11",
+      "warped_id": "F23",
+      "group": "near-optimal-decoys",
+      "components": 10,
+      "kappa": [
+        100.0,
+        10000.0,
+        1000000.0,
+        100.0,
+        10000.0,
+        1000000.0,
+        100.0,
+        10000.0,
+        1000000.0,
+        100.0
+      ],
+      "lambda_": [
+        0.35,
+        0.75,
+        1,
+        1.5,
+        2,
+        0.35,
+        0.75,
+        1,
+        1.5,
+        2
+      ],
+      "rotation": [
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q",
+        "Q"
+      ],
+      "transform": [
+        "S2",
+        "A1",
+        "S2",
+        "A1",
+        "S2",
+        "A1",
+        "S2",
+        "A1",
+        "S2",
+        "A1"
+      ],
+      "scales": [
+        4,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "offsets": [
+        0,
+        0.002,
+        0.004,
+        0.006,
+        0.008,
+        0.01,
+        0.012,
+        0.014,
+        0.016,
+        0.018000000000000002
+      ],
+      "layout": "separated",
+      "seed": 741011,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    },
+    {
+      "id": "F12",
+      "warped_id": "F24",
+      "group": "near-optimal-decoys",
+      "components": 10,
+      "kappa": [
+        1,
+        100.0,
+        10000.0,
+        1000000.0,
+        1,
+        100.0,
+        10000.0,
+        1000000.0,
+        1,
+        100.0
+      ],
+      "lambda_": [
+        0.35,
+        0.75,
+        1.25,
+        2,
+        0.35,
+        0.75,
+        1.25,
+        2,
+        0.35,
+        0.75
+      ],
+      "rotation": [
+        "I",
+        "C",
+        "B",
+        "Q",
+        "I",
+        "C",
+        "B",
+        "Q",
+        "I",
+        "C"
+      ],
+      "transform": [
+        "N",
+        "S1",
+        "A1",
+        "A2",
+        "N",
+        "S1",
+        "A1",
+        "A2",
+        "N",
+        "S1"
+      ],
+      "scales": [
+        0.5,
+        1,
+        2,
+        4,
+        0.5,
+        1,
+        2,
+        4,
+        0.5,
+        1
+      ],
+      "offsets": [
+        0,
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05,
+        0.06,
+        0.07,
+        0.08,
+        0.09
+      ],
+      "layout": "spread",
+      "seed": 741012,
+      "core_tau": 0.01,
+      "transform_delta": 0.1,
+      "warp_strength": 1.5
+    }
+  ]
+}

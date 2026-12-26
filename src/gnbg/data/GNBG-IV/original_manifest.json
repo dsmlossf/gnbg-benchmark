@@ -1,0 +1,710 @@
+{
+  "signature": "f2763893e27e6becc6130f427d3097e88116ee8cc71707803c18d101718b81d1",
+  "configuration": {
+    "suite": "GNBG-IV-Paired12-SmoothCore-v1",
+    "dimensions": [
+      5,
+      10,
+      20,
+      40,
+      80
+    ],
+    "pairs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "runs": 30,
+    "budget_multiplier": 10000,
+    "bounds": [
+      -5,
+      5
+    ],
+    "checkpoints_D": [
+      100,
+      300,
+      600,
+      1000,
+      2000,
+      5000,
+      10000
+    ],
+    "targets": [
+      100,
+      10,
+      1,
+      0.1,
+      0.01,
+      0.001,
+      0.0001,
+      1e-05,
+      1e-06,
+      1e-07,
+      1e-08
+    ],
+    "ranked_targets": [
+      0.1,
+      0.01,
+      0.001,
+      0.0001,
+      1e-05,
+      1e-06
+    ],
+    "primary_target": 1e-06,
+    "score_floor": 1e-06,
+    "master_seed": 20261206,
+    "early_stop_target": null,
+    "algorithms": {
+      "random": {
+        "batch_size": 40
+      },
+      "DE": {
+        "population_size": 40,
+        "F": 0.6,
+        "CR": 0.9
+      },
+      "PSO": {
+        "population_size": 40,
+        "inertia": 0.7,
+        "c1": 1.4,
+        "c2": 1.4,
+        "initial_velocity_fraction": 0.05
+      },
+      "LBFGSB": {
+        "max_iterations": 200,
+        "ftol": 1e-12,
+        "gtol": 1e-05,
+        "finite_difference_step": 1e-08,
+        "max_line_search": 20
+      },
+      "scipy_DE": {
+        "strategy": "best1bin",
+        "population_multiplier": 10,
+        "mutation_min": 0.5,
+        "mutation_max": 1.0,
+        "CR": 0.7,
+        "tol": 0.0,
+        "atol": 0.0,
+        "initialization": "latinhypercube",
+        "updating": "immediate"
+      },
+      "JADE": {
+        "population_size": 100,
+        "p_best": 0.05,
+        "adaptation_rate": 0.1,
+        "archive_ratio": 1.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "SHADE": {
+        "population_size": 100,
+        "memory_size": "dimension",
+        "p_best": 0.1,
+        "archive_ratio": 2.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "LSHADE": {
+        "initial_population_multiplier": 18,
+        "minimum_population": 4,
+        "memory_size": 5,
+        "p_best": 0.11,
+        "archive_ratio": 1.4,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "CMAES": {
+        "population_size": "auto",
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12
+      },
+      "IPOP_CMAES": {
+        "population_size": "auto",
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12,
+        "restart_multiplier": 2
+      },
+      "PySwarms_PSO": {
+        "population_size": 40,
+        "inertia": 0.7298,
+        "c1": 1.49618,
+        "c2": 1.49618,
+        "boundary_handler": "periodic",
+        "velocity_clamp_fraction": 0.1
+      },
+      "COBYQA": {
+        "initial_tr_radius_fraction": 0.2,
+        "final_tr_radius_fraction": 1e-08
+      }
+    },
+    "algorithm_overrides_by_dimension": {},
+    "analysis": {
+      "bootstrap_samples": 10000,
+      "confidence": 0.95,
+      "primary_practical_score_loss": 0.01,
+      "holm_alpha": 0.05
+    }
+  },
+  "parameters": {
+    "5": {
+      "random": {
+        "batch_size": 40
+      },
+      "DE": {
+        "population_size": 40,
+        "F": 0.6,
+        "CR": 0.9
+      },
+      "PSO": {
+        "population_size": 40,
+        "inertia": 0.7,
+        "c1": 1.4,
+        "c2": 1.4,
+        "initial_velocity_fraction": 0.05
+      },
+      "LBFGSB": {
+        "max_iterations": 200,
+        "ftol": 1e-12,
+        "gtol": 1e-05,
+        "finite_difference_step": 1e-08,
+        "max_line_search": 20
+      },
+      "scipy_DE": {
+        "strategy": "best1bin",
+        "population_multiplier": 10,
+        "mutation_min": 0.5,
+        "mutation_max": 1.0,
+        "CR": 0.7,
+        "tol": 0.0,
+        "atol": 0.0,
+        "initialization": "latinhypercube",
+        "updating": "immediate"
+      },
+      "JADE": {
+        "population_size": 100,
+        "p_best": 0.05,
+        "adaptation_rate": 0.1,
+        "archive_ratio": 1.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "SHADE": {
+        "population_size": 100,
+        "memory_size": 5,
+        "p_best": 0.1,
+        "archive_ratio": 2.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "LSHADE": {
+        "initial_population_multiplier": 18,
+        "minimum_population": 4,
+        "memory_size": 5,
+        "p_best": 0.11,
+        "archive_ratio": 1.4,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1,
+        "initial_population_size": 90
+      },
+      "CMAES": {
+        "population_size": "auto",
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12
+      },
+      "IPOP_CMAES": {
+        "population_size": 8,
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12,
+        "restart_multiplier": 2
+      },
+      "PySwarms_PSO": {
+        "population_size": 40,
+        "inertia": 0.7298,
+        "c1": 1.49618,
+        "c2": 1.49618,
+        "boundary_handler": "periodic",
+        "velocity_clamp_fraction": 0.1
+      },
+      "COBYQA": {
+        "initial_tr_radius_fraction": 0.2,
+        "final_tr_radius_fraction": 1e-08
+      }
+    },
+    "10": {
+      "random": {
+        "batch_size": 40
+      },
+      "DE": {
+        "population_size": 40,
+        "F": 0.6,
+        "CR": 0.9
+      },
+      "PSO": {
+        "population_size": 40,
+        "inertia": 0.7,
+        "c1": 1.4,
+        "c2": 1.4,
+        "initial_velocity_fraction": 0.05
+      },
+      "LBFGSB": {
+        "max_iterations": 200,
+        "ftol": 1e-12,
+        "gtol": 1e-05,
+        "finite_difference_step": 1e-08,
+        "max_line_search": 20
+      },
+      "scipy_DE": {
+        "strategy": "best1bin",
+        "population_multiplier": 10,
+        "mutation_min": 0.5,
+        "mutation_max": 1.0,
+        "CR": 0.7,
+        "tol": 0.0,
+        "atol": 0.0,
+        "initialization": "latinhypercube",
+        "updating": "immediate"
+      },
+      "JADE": {
+        "population_size": 100,
+        "p_best": 0.05,
+        "adaptation_rate": 0.1,
+        "archive_ratio": 1.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "SHADE": {
+        "population_size": 100,
+        "memory_size": 10,
+        "p_best": 0.1,
+        "archive_ratio": 2.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "LSHADE": {
+        "initial_population_multiplier": 18,
+        "minimum_population": 4,
+        "memory_size": 5,
+        "p_best": 0.11,
+        "archive_ratio": 1.4,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1,
+        "initial_population_size": 180
+      },
+      "CMAES": {
+        "population_size": "auto",
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12
+      },
+      "IPOP_CMAES": {
+        "population_size": 10,
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12,
+        "restart_multiplier": 2
+      },
+      "PySwarms_PSO": {
+        "population_size": 40,
+        "inertia": 0.7298,
+        "c1": 1.49618,
+        "c2": 1.49618,
+        "boundary_handler": "periodic",
+        "velocity_clamp_fraction": 0.1
+      },
+      "COBYQA": {
+        "initial_tr_radius_fraction": 0.2,
+        "final_tr_radius_fraction": 1e-08
+      }
+    },
+    "20": {
+      "random": {
+        "batch_size": 40
+      },
+      "DE": {
+        "population_size": 40,
+        "F": 0.6,
+        "CR": 0.9
+      },
+      "PSO": {
+        "population_size": 40,
+        "inertia": 0.7,
+        "c1": 1.4,
+        "c2": 1.4,
+        "initial_velocity_fraction": 0.05
+      },
+      "LBFGSB": {
+        "max_iterations": 200,
+        "ftol": 1e-12,
+        "gtol": 1e-05,
+        "finite_difference_step": 1e-08,
+        "max_line_search": 20
+      },
+      "scipy_DE": {
+        "strategy": "best1bin",
+        "population_multiplier": 10,
+        "mutation_min": 0.5,
+        "mutation_max": 1.0,
+        "CR": 0.7,
+        "tol": 0.0,
+        "atol": 0.0,
+        "initialization": "latinhypercube",
+        "updating": "immediate"
+      },
+      "JADE": {
+        "population_size": 100,
+        "p_best": 0.05,
+        "adaptation_rate": 0.1,
+        "archive_ratio": 1.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "SHADE": {
+        "population_size": 100,
+        "memory_size": 20,
+        "p_best": 0.1,
+        "archive_ratio": 2.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "LSHADE": {
+        "initial_population_multiplier": 18,
+        "minimum_population": 4,
+        "memory_size": 5,
+        "p_best": 0.11,
+        "archive_ratio": 1.4,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1,
+        "initial_population_size": 360
+      },
+      "CMAES": {
+        "population_size": "auto",
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12
+      },
+      "IPOP_CMAES": {
+        "population_size": 12,
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12,
+        "restart_multiplier": 2
+      },
+      "PySwarms_PSO": {
+        "population_size": 40,
+        "inertia": 0.7298,
+        "c1": 1.49618,
+        "c2": 1.49618,
+        "boundary_handler": "periodic",
+        "velocity_clamp_fraction": 0.1
+      },
+      "COBYQA": {
+        "initial_tr_radius_fraction": 0.2,
+        "final_tr_radius_fraction": 1e-08
+      }
+    },
+    "40": {
+      "random": {
+        "batch_size": 40
+      },
+      "DE": {
+        "population_size": 40,
+        "F": 0.6,
+        "CR": 0.9
+      },
+      "PSO": {
+        "population_size": 40,
+        "inertia": 0.7,
+        "c1": 1.4,
+        "c2": 1.4,
+        "initial_velocity_fraction": 0.05
+      },
+      "LBFGSB": {
+        "max_iterations": 200,
+        "ftol": 1e-12,
+        "gtol": 1e-05,
+        "finite_difference_step": 1e-08,
+        "max_line_search": 20
+      },
+      "scipy_DE": {
+        "strategy": "best1bin",
+        "population_multiplier": 10,
+        "mutation_min": 0.5,
+        "mutation_max": 1.0,
+        "CR": 0.7,
+        "tol": 0.0,
+        "atol": 0.0,
+        "initialization": "latinhypercube",
+        "updating": "immediate"
+      },
+      "JADE": {
+        "population_size": 100,
+        "p_best": 0.05,
+        "adaptation_rate": 0.1,
+        "archive_ratio": 1.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "SHADE": {
+        "population_size": 100,
+        "memory_size": 40,
+        "p_best": 0.1,
+        "archive_ratio": 2.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "LSHADE": {
+        "initial_population_multiplier": 18,
+        "minimum_population": 4,
+        "memory_size": 5,
+        "p_best": 0.11,
+        "archive_ratio": 1.4,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1,
+        "initial_population_size": 720
+      },
+      "CMAES": {
+        "population_size": "auto",
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12
+      },
+      "IPOP_CMAES": {
+        "population_size": 15,
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12,
+        "restart_multiplier": 2
+      },
+      "PySwarms_PSO": {
+        "population_size": 40,
+        "inertia": 0.7298,
+        "c1": 1.49618,
+        "c2": 1.49618,
+        "boundary_handler": "periodic",
+        "velocity_clamp_fraction": 0.1
+      },
+      "COBYQA": {
+        "initial_tr_radius_fraction": 0.2,
+        "final_tr_radius_fraction": 1e-08
+      }
+    },
+    "80": {
+      "random": {
+        "batch_size": 40
+      },
+      "DE": {
+        "population_size": 40,
+        "F": 0.6,
+        "CR": 0.9
+      },
+      "PSO": {
+        "population_size": 40,
+        "inertia": 0.7,
+        "c1": 1.4,
+        "c2": 1.4,
+        "initial_velocity_fraction": 0.05
+      },
+      "LBFGSB": {
+        "max_iterations": 200,
+        "ftol": 1e-12,
+        "gtol": 1e-05,
+        "finite_difference_step": 1e-08,
+        "max_line_search": 20
+      },
+      "scipy_DE": {
+        "strategy": "best1bin",
+        "population_multiplier": 10,
+        "mutation_min": 0.5,
+        "mutation_max": 1.0,
+        "CR": 0.7,
+        "tol": 0.0,
+        "atol": 0.0,
+        "initialization": "latinhypercube",
+        "updating": "immediate"
+      },
+      "JADE": {
+        "population_size": 100,
+        "p_best": 0.05,
+        "adaptation_rate": 0.1,
+        "archive_ratio": 1.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "SHADE": {
+        "population_size": 100,
+        "memory_size": 80,
+        "p_best": 0.1,
+        "archive_ratio": 2.0,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1
+      },
+      "LSHADE": {
+        "initial_population_multiplier": 18,
+        "minimum_population": 4,
+        "memory_size": 5,
+        "p_best": 0.11,
+        "archive_ratio": 1.4,
+        "initial_F": 0.5,
+        "initial_CR": 0.5,
+        "CR_std": 0.1,
+        "F_scale": 0.1,
+        "initial_population_size": 1440
+      },
+      "CMAES": {
+        "population_size": "auto",
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12
+      },
+      "IPOP_CMAES": {
+        "population_size": 17,
+        "sigma_fraction": 0.2,
+        "tolx_fraction": 1e-12,
+        "tolfun": 1e-12,
+        "restart_multiplier": 2
+      },
+      "PySwarms_PSO": {
+        "population_size": 40,
+        "inertia": 0.7298,
+        "c1": 1.49618,
+        "c2": 1.49618,
+        "boundary_handler": "periodic",
+        "velocity_clamp_fraction": 0.1
+      },
+      "COBYQA": {
+        "initial_tr_radius_fraction": 0.2,
+        "final_tr_radius_fraction": 1e-08
+      }
+    }
+  },
+  "source_hashes": {
+    "generator.py": "8a4344e2676a9d958cd0e2ac37bbf02a6e04e71ce089ee4abc27897a74d5d109",
+    "geometry_map.py": "6a97cd5b6f1c1b75412408a925511d7e9c4a0eed44ee07fd32a349a202859b7e",
+    "core.py": "494c0c20fb12dcbab0571156315c45ea8fb4b82191cddc565cf46037aeb6da84",
+    "configured_solvers.py": "bcd81470be267c7987fece7570835646078a5827fbcb20d5bd9f838581419d07",
+    "reference_solvers.py": "b1233f8061bf9825c7ee4fb347b6f4ae423af9b45a8e8d7b2760a6d1c05be774",
+    "solvers.py": "4c1d9ec588a9dca04d4cf673ad09da92081ee31a7502e4a084726f277f6df0d6",
+    "legacy_advanced.py": "5e1a495296ab1ab53fec53c56265fd726807ffcf6b98d17a80df931afd331e1e",
+    "study.py": "fd5f9ebab3ab127118858a04df55328473a679313b2b8dc4a4a2a0cc09050c98",
+    "validation.py": "d78acc6c62c1520d1e63ed0712be56a9680c46b799e261bdfe11a29d3556d392",
+    "analyze.py": "5f3aaa799f4290489082ac5b9144b78868436764c889197e648dc511a2ec68d7"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "cma": "4.4.0",
+    "pyswarms": "1.3.0"
+  },
+  "instance_hashes": {
+    "instances/dimension_5/pair01.npz": "75936bfe72baa444bf96e55a7624dd11bcdd74d0ae8d9adbf9b2dc3a8b8eb966",
+    "instances/dimension_5/pair02.npz": "30556a03160e91c45dfe43363b06f44bf41316992b4291a969e8a1c8b94f80c2",
+    "instances/dimension_5/pair03.npz": "ca0ef98024e6991da9fcdb0a1e13720c12a24fb4143f46a3e481219c83ec5b72",
+    "instances/dimension_5/pair04.npz": "e13be24fdf99382eda79fe8d357ec06317e3fbbcb76c83ff48ab595461bb4ef0",
+    "instances/dimension_5/pair05.npz": "f9ea13f42ddc132df6f3c177473c2f0ef5b354975ef7bc6151b57904e9fd41d7",
+    "instances/dimension_5/pair06.npz": "1f1020983c2d7ca812645f60490b4c5edeb36f1278abfe2529105bc1da9b6982",
+    "instances/dimension_5/pair07.npz": "03190401c4f570296b0772936ff1d1f854d49f12df5338bd490ca15355e0863e",
+    "instances/dimension_5/pair08.npz": "c8b6febdbca9cd9a79b210bc7c88f7ed3137cd4925c317660d00cc89e00dbde5",
+    "instances/dimension_5/pair09.npz": "1d0241473439643b84e050332d53a8d14b94c7b73b36717f2f11124365b2619b",
+    "instances/dimension_5/pair10.npz": "37dd35b5ac039de17107441b300b96d774a90acbccfc0bfa582a8815eee896b9",
+    "instances/dimension_5/pair11.npz": "628700a49d49fdf47f25b7ba897aec9190f97062b8148d0f5fe5cf537e6c0161",
+    "instances/dimension_5/pair12.npz": "5dbc440b6d769be99cbb122bd252d32f82b0271d426704489222bc213bf68daa",
+    "instances/dimension_10/pair01.npz": "f8bfd5af51ba8bd49116bb87c296f60238c138f1d0ab8edd84021fddbd046cfd",
+    "instances/dimension_10/pair02.npz": "6cb92ae004cd0b2656d95f9142d82015efea013f5027edfda27fec7bcc25d4a3",
+    "instances/dimension_10/pair03.npz": "3b2b0cdb55450332329bbf3acb821d2f6d9e27ebb5d4a3ee26d12ebe853e41f9",
+    "instances/dimension_10/pair04.npz": "06e4d6ab96d01655051f1b4dd4c76bbe21803aaafafd509162fd383d9dbe91f1",
+    "instances/dimension_10/pair05.npz": "5e8c9a805093dc17cde64b29cecc9921495bd878528a6e8c9fa770a5025266c1",
+    "instances/dimension_10/pair06.npz": "1f059a92c10d1f6cbf4a6e4ff7a258696236f2d337f7a94e7a54d72c1ebe1f08",
+    "instances/dimension_10/pair07.npz": "2ac4785cf38c4fa01450d84338cb99b68813ecf597883417e8db65ace35ac861",
+    "instances/dimension_10/pair08.npz": "5134d95e2f99060e1a14a6ef84ecb24fe837949efe5c41d603c0b3c8ab42aced",
+    "instances/dimension_10/pair09.npz": "985bd8db11ce64bf717f394e92fa87932b6b50f41d262cc1b4d8267f931f77a8",
+    "instances/dimension_10/pair10.npz": "3c38f933e4f954e5553ed5b5b722005403754af459f09f499e27d452af10a5ac",
+    "instances/dimension_10/pair11.npz": "c28f9b55116bfb4f7f011aa151a77d4c4f96f35e83f5cf2711272550c6470909",
+    "instances/dimension_10/pair12.npz": "8997b0334232150a44097bfa579ce7ee03561b8b94b700c53a7f2cedaa876c1a",
+    "instances/dimension_20/pair01.npz": "a7fb99acf83f5a7aaf494f653ee3a9d7c970761ab3955202cc49b1787f25cab3",
+    "instances/dimension_20/pair02.npz": "2c07ce89ea20fa1f64e6fdd1c9c2972e00bd0595f75be563be2d2186c3a5efa8",
+    "instances/dimension_20/pair03.npz": "4a9104be96bc53b32a9692ec0a544a4115389318573a20f6c34971378adae2ab",
+    "instances/dimension_20/pair04.npz": "13d1c55da46889598ae5697cd371c3745ab144322da6c59177d8360a9b3615c9",
+    "instances/dimension_20/pair05.npz": "c634247fbb7041fd21ac05b8e5d48c3d88787ae25c2a0a26f94cb6cc4d661bea",
+    "instances/dimension_20/pair06.npz": "91f9cb5b18b932053cf09ddb6d40fcc71f7d2dd4ac6153ca326feb4e28f22abb",
+    "instances/dimension_20/pair07.npz": "95a8dd16531afe5dd745b9a8fe8be712e7fb8b0ab48e569d74763af079467e0d",
+    "instances/dimension_20/pair08.npz": "9f59a7c16c05db1782b9d1e0c3ed669b07615a6f1f6c83459a99a358f3095459",
+    "instances/dimension_20/pair09.npz": "278a598c9d7d78ac8d42c0d5362943b918240d7bae6a33f753f58c5ada907736",
+    "instances/dimension_20/pair10.npz": "ec1c21a2a9ca5bddaf1bdd599e065c26c3e6a9a2c27f9a0c1f9ef01ff2e2ab9c",
+    "instances/dimension_20/pair11.npz": "46c27f8e37ae4c1eb9e69fc250c119121656a9c4d49c583b98b4a7d66f9f9c20",
+    "instances/dimension_20/pair12.npz": "21665c83e0363393007cfa9406bccbf27fa8386359c41051c397e9533daefa53",
+    "instances/dimension_40/pair01.npz": "8ac1dc156470f838b06e5f2c08a03126c99b9fb6ff8ebfb84ba93fb63fa836fa",
+    "instances/dimension_40/pair02.npz": "a6d84347e846f90891ddb6e83bf5dd5536c1d2de10946eccc25ef2dfd20b225b",
+    "instances/dimension_40/pair03.npz": "8f88416b77ba9fddfde7b04b29a361d1812992e5b483b7f1563c610c5c50895a",
+    "instances/dimension_40/pair04.npz": "d49a4bfc12022d4f1b1c32a05fd1633d54ff990a6860d6be78f08ce7f750222e",
+    "instances/dimension_40/pair05.npz": "3a37ff70ee4f9aa3e07ce241f7ea0d3e7c95f7b95811011140eb9ad7cef5be4b",
+    "instances/dimension_40/pair06.npz": "fd86fc7217b86139ac4e98c7b3a08c737263a5670272e63f36b0494423bc7e76",
+    "instances/dimension_40/pair07.npz": "34d17669df51b7f3e1db7d05453852d07e469d1033025e0f29e9fe2df573774a",
+    "instances/dimension_40/pair08.npz": "9c325ce46e0624e4292242c08ee7747c7df2636c6c2f8df42dde0b1bb8686967",
+    "instances/dimension_40/pair09.npz": "68bea7b620bb22a29f82dc48c3098f3e2c9a0ddb7b086208a2e5a23f8dcbce26",
+    "instances/dimension_40/pair10.npz": "d82c02e7a113708f513fb0308613631077ea2815d6d8db9215aebde110967da0",
+    "instances/dimension_40/pair11.npz": "e3f94dafdaf249059b0caf9cf6e4de00d66084a5eb068fc336814ee3aa809ec0",
+    "instances/dimension_40/pair12.npz": "b46e5c9d92a7a5145fa7436b843a554298d7400b5906bf3b2881dbc5f75b2bda",
+    "instances/dimension_80/pair01.npz": "982b0127236fef65d5e99f01f488bf9faacc180640fdeb69b105155cc04b4c2f",
+    "instances/dimension_80/pair02.npz": "cc2b7eb9e5cd1adc02ee6f4c4b4659745f67ace6501616672ab9cc12ff566221",
+    "instances/dimension_80/pair03.npz": "4a81454f2cd2148f68cedaa5f49938047d6bafd1a72850a7d7c9611b31bfb589",
+    "instances/dimension_80/pair04.npz": "244df578296389a3b18f5f35ee5f93bdd74640722603daf19ee4e40a363819db",
+    "instances/dimension_80/pair05.npz": "f147a9971c5c09487df232c301d1a5e218b85781306f6b81de2cd731a9147d8c",
+    "instances/dimension_80/pair06.npz": "60b5db9c87704b72675f01b6eee4da0ce62d5eafc6559e53995cae728e1ac95a",
+    "instances/dimension_80/pair07.npz": "34e685c638e24fec52935ab0db33dd011047a89551e650c27adb0dc5648eb260",
+    "instances/dimension_80/pair08.npz": "e12ed4527232c3fb87c81d4ceda805b089f590f8025f2333e7c1eace0baba293",
+    "instances/dimension_80/pair09.npz": "9f5fc19200c7eebdb5bb0fc86bef6317faf8c326c6c828b0b87088821205b4a7",
+    "instances/dimension_80/pair10.npz": "aed88b90ba7b1a69ab044660389fa5a27fddf6933f10104362e55d63529d1dfe",
+    "instances/dimension_80/pair11.npz": "b0b05ca0ae34beb2b1a773dffd26d8ab51a7a1b111668f1bc72814ef59592111",
+    "instances/dimension_80/pair12.npz": "888a926704f4d8f304b1df76045288498727775cf4cdc7cb09852011493aba07"
+  },
+  "created_utc": "2026-12-06T19:57:44Z",
+  "note": "New 24-function smooth-core suite; incompatible with earlier 48-function results."
+}

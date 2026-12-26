@@ -1,0 +1,162 @@
+{
+  "suite": "GNBG-IV-Paired12-SmoothCore-v1",
+  "dimensions": [
+    5,
+    10,
+    20,
+    40,
+    80
+  ],
+  "pairs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "runs": 30,
+  "budget_multiplier": 10000,
+  "bounds": [
+    -5,
+    5
+  ],
+  "checkpoints_D": [
+    100,
+    300,
+    600,
+    1000,
+    2000,
+    5000,
+    10000
+  ],
+  "targets": [
+    100,
+    10,
+    1,
+    0.1,
+    0.01,
+    0.001,
+    0.0001,
+    1e-05,
+    1e-06,
+    1e-07,
+    1e-08
+  ],
+  "ranked_targets": [
+    0.1,
+    0.01,
+    0.001,
+    0.0001,
+    1e-05,
+    1e-06
+  ],
+  "primary_target": 1e-06,
+  "score_floor": 1e-06,
+  "master_seed": 20261206,
+  "early_stop_target": null,
+  "algorithms": {
+    "random": {
+      "batch_size": 40
+    },
+    "DE": {
+      "population_size": 40,
+      "F": 0.6,
+      "CR": 0.9
+    },
+    "PSO": {
+      "population_size": 40,
+      "inertia": 0.7,
+      "c1": 1.4,
+      "c2": 1.4,
+      "initial_velocity_fraction": 0.05
+    },
+    "LBFGSB": {
+      "max_iterations": 200,
+      "ftol": 1e-12,
+      "gtol": 1e-05,
+      "finite_difference_step": 1e-08,
+      "max_line_search": 20
+    },
+    "scipy_DE": {
+      "strategy": "best1bin",
+      "population_multiplier": 10,
+      "mutation_min": 0.5,
+      "mutation_max": 1.0,
+      "CR": 0.7,
+      "tol": 0.0,
+      "atol": 0.0,
+      "initialization": "latinhypercube",
+      "updating": "immediate"
+    },
+    "JADE": {
+      "population_size": 100,
+      "p_best": 0.05,
+      "adaptation_rate": 0.1,
+      "archive_ratio": 1.0,
+      "initial_F": 0.5,
+      "initial_CR": 0.5,
+      "CR_std": 0.1,
+      "F_scale": 0.1
+    },
+    "SHADE": {
+      "population_size": 100,
+      "memory_size": "dimension",
+      "p_best": 0.1,
+      "archive_ratio": 2.0,
+      "initial_F": 0.5,
+      "initial_CR": 0.5,
+      "CR_std": 0.1,
+      "F_scale": 0.1
+    },
+    "LSHADE": {
+      "initial_population_multiplier": 18,
+      "minimum_population": 4,
+      "memory_size": 5,
+      "p_best": 0.11,
+      "archive_ratio": 1.4,
+      "initial_F": 0.5,
+      "initial_CR": 0.5,
+      "CR_std": 0.1,
+      "F_scale": 0.1
+    },
+    "CMAES": {
+      "population_size": "auto",
+      "sigma_fraction": 0.2,
+      "tolx_fraction": 1e-12,
+      "tolfun": 1e-12
+    },
+    "IPOP_CMAES": {
+      "population_size": "auto",
+      "sigma_fraction": 0.2,
+      "tolx_fraction": 1e-12,
+      "tolfun": 1e-12,
+      "restart_multiplier": 2
+    },
+    "PySwarms_PSO": {
+      "population_size": 40,
+      "inertia": 0.7298,
+      "c1": 1.49618,
+      "c2": 1.49618,
+      "boundary_handler": "periodic",
+      "velocity_clamp_fraction": 0.1
+    },
+    "COBYQA": {
+      "initial_tr_radius_fraction": 0.2,
+      "final_tr_radius_fraction": 1e-08
+    }
+  },
+  "algorithm_overrides_by_dimension": {},
+  "analysis": {
+    "bootstrap_samples": 10000,
+    "confidence": 0.95,
+    "primary_practical_score_loss": 0.01,
+    "holm_alpha": 0.05
+  }
+}

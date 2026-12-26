@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "project": "GNBG unified benchmark API",
+  "common_license_policy": "GNU General Public License version 3 (GPLv3)",
+  "policy_status": "finalized by project maintainer for the combined distribution",
+  "public_distribution_status": "maintainer authorization confirmed; other technical and publication release gates are tracked separately",
+  "maintainer_direction": "Rohit Salgotra, project maintainer and first and primary designer of GNBG-III and GNBG-IV, confirmed authority to distribute their full source and benchmark instance files under GPLv3, including material subject to collaborator or institutional ownership, on 26 December 2026. This records the maintainer’s confirmation and does not imply exclusive copyright ownership or independent legal verification.",
+  "license_documents": [
+    "LICENSE",
+    "NOTICE.md",
+    "CONTRIBUTING.md",
+    "docs/licensing.md"
+  ],
+  "editions": {
+    "GNBG": {
+      "source": "Supplied GNBG-I archive and original configurable generator",
+      "license_evidence": "Original source notices state GNU GPL; supplied LICENSE contains GPLv3 text.",
+      "scope": "Source and benchmark data as supplied",
+      "status": "distributed in combined GPLv3 release under existing GPL source evidence; preserve prior notices and upstream grants",
+      "attribution": "Original copyright notice: Danial Yazdani (2023); see NOTICE.md for scholarly attribution.",
+      "combined_distribution_license": "GPL-3.0-only"
+    },
+    "GNBG-II": {
+      "source": "Supplied historical GNBG-II archive",
+      "license_evidence": "Historical source GPL header and supplied GPLv3 LICENSE.",
+      "scope": "Source and benchmark data as supplied",
+      "status": "distributed in combined GPLv3 release under existing GPL source evidence; preserve prior notices and upstream grants",
+      "combined_distribution_license": "GPL-3.0-only"
+    },
+    "GNBG-III": {
+      "source": "Supplied GNBG-III historical Python edition",
+      "design_lead": "Rohit Salgotra (project maintainer statement)",
+      "scope": "Benchmark implementation and frozen instance data",
+      "status": "GPLv3 release authority confirmed by project maintainer on 2026-12-26",
+      "distribution_license": "GPL-3.0-only"
+    },
+    "GNBG-IV": {
+      "source": "Supplied GNBG-IV competition participant package",
+      "design_lead": "Rohit Salgotra (project maintainer statement)",
+      "scope": "Benchmark implementation and frozen instance data",
+      "status": "GPLv3 release authority confirmed by project maintainer on 2026-12-26",
+      "distribution_license": "GPL-3.0-only"
+    }
+  },
+  "future_editions": "Use common project policy, preserve prior grants, record attribution and authority evidence, do not infer permission for newly incorporated third-party material.",
+  "license_expression": "GPL-3.0-only",
+  "authorization": {
+    "confirmed_by": "Rohit Salgotra",
+    "date": "2026-12-26",
+    "editions": [
+      "GNBG-III",
+      "GNBG-IV"
+    ],
+    "scope": "source code and benchmark instance files, including collaborator or institution-controlled contributions within the confirmed authority",
+    "basis": "project maintainer confirmation",
+    "license": "GPLv3"
+  }
+}
