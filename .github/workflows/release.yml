@@ -1,0 +1,63 @@
+name: Publish GNBG to PyPI
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify release version
+        run: |
+          python - <<'PY'
+          import os
+          import tomllib
+          with open("pyproject.toml", "rb") as f:
+              version = tomllib.load(f)["project"]["version"]
+          assert os.environ["GITHUB_REF_NAME"] == "v" + version
+          print("Verified release version:", version)
+          PY
+
+  validate:
+    needs: check-version
+    uses: ./.github/workflows/test.yml
+
+  check-package:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: gnbg-python-distributions
+          path: dist/
+      - run: python -m pip install twine
+      - run: python -m twine check --strict dist/*
+
+  publish:
+    needs: check-package
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/gnbg-benchmark/
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: gnbg-python-distributions
+          path: dist/
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
