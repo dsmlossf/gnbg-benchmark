@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnbg-benchmark"
+version = "0.1.0rc5"
+description = "Unified GNBG numerical optimization benchmark API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "NOTICE.md", "CONTRIBUTING.md", "docs/licensing.md"]
+dependencies = ["numpy>=1.24"]
+classifiers = ["Development Status :: 4 - Beta", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering", "Operating System :: OS Independent"]
+[project.urls]
+Homepage = "https://dsmlossf.github.io/"
+Repository = "https://github.com/dsmlossf/gnbg-benchmark"
+Issues = "https://github.com/dsmlossf/gnbg-benchmark/issues"
+Documentation = "https://github.com/dsmlossf/gnbg-benchmark/tree/main/docs"
+
+[project.optional-dependencies]
+maintainer = ["scipy>=1.10"]
+[project.scripts]
+gnbg = "gnbg.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+gnbg = ["data/*.json", "data/*/*.npz", "data/*/*.json", "matlab/*.m", "matlab/*.md"]
